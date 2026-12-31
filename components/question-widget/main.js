@@ -67,7 +67,9 @@ export function initComponent(getNewQuestion, totalQuestions, targetTime) {
                 e.preventDefault();
                 if (!gameStarted) {
                     startGame();
-                } else if (currentAnswer === Number(answerBox.value)) {
+                } else if (answerBox.value !== '' && currentAnswer === Number(answerBox.value)) {
+                    // Number('') is 0, so without the empty check a blank
+                    // Enter would count as correct whenever the answer is 0.
                     flashAnswerBox('green');
                     correctCount++;
                     progressBarFill.style.width = correctCount / totalQuestions * 100 + '%';
